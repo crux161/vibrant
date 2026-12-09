@@ -31,6 +31,7 @@ add_subdirectory(core)
 if(VIBRANT_BUILD_VK)
   add_subdirectory(vk)
   add_subdirectory(apps/m1_bringup)
+  add_subdirectory(apps/benchmark)
 endif()
 
 if(VIBRANT_BUILD_TESTS)

@@ -10,7 +10,7 @@ endif()
 set(VIBRANT_SHADER_OUT "${CMAKE_BINARY_DIR}/shaders")
 file(MAKE_DIRECTORY "${VIBRANT_SHADER_OUT}")
 set(VIBRANT_SHADER_SPVS "")
-foreach(S shaders/brick_decode.comp)
+foreach(S shaders/brick_decode.comp shaders/haar_decode.comp)
   get_filename_component(N "${S}" NAME)
   set(OUT "${VIBRANT_SHADER_OUT}/${N}.spv")
   if(VIBRANT_GLSLC MATCHES "glslangValidator")
@@ -30,6 +30,7 @@ add_library(vibrant_vk
   src/context.cpp
   src/atlas.cpp
   src/decoder.cpp
+  src/haar_decoder.cpp
 )
 add_library(vibrant::vk ALIAS vibrant_vk)
 target_include_directories(vibrant_vk PUBLIC

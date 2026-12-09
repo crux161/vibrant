@@ -41,11 +41,18 @@ EncodedBrick encodeHaarQ8(const float* brick512, int budgetBytes) {
 
   std::array<int, kBrickVoxels> idx;
   std::iota(idx.begin(), idx.end(), 0);
-  std::stable_sort(idx.begin(), idx.end(), [&](int a, int b) {
+  const auto cmp = [&](int a, int b) {
     const float ma = std::fabs(q[a]), mb = std::fabs(q[b]);
     if (ma != mb) return ma > mb;
     return a < b;
-  });
+  };
+  // Only the top-k coefficients are kept; partial selection avoids a full 512-sort.
+  if (k < kBrickVoxels) {
+    std::nth_element(idx.begin(), idx.begin() + k, idx.end(), cmp);
+    std::sort(idx.begin(), idx.begin() + k, cmp);
+  } else {
+    std::sort(idx.begin(), idx.end(), cmp);
+  }
 
   e.payload.assign(static_cast<size_t>(std::max(budgetBytes, 4)), 0);
   writeU16(e.payload.data(), static_cast<uint16_t>(k));

@@ -4,6 +4,9 @@ build-*/
 cmake-build-*/
 out/
 
+# Downloaded benchmark content (large VDBs, not tracked)
+testdata/
+
 # CMake
 CMakeCache.txt
 CMakeFiles/
